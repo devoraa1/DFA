@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Code Classifier</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="app">
+
+        <header>
+            <small>CS302 · DETERMINISTIC FINITE AUTOMATON</small>
+
+            <h1>
+                Product Code <span>Classifier</span>
+            </h1>
+
+            <p>
+                Enter a product code to check whether it belongs to the defined language.
+            </p>
+        </header>
+
+        <section class="card">
+
+            <label for="codeInput">PRODUCT CODE</label>
+
+            <div class="input-row">
+                <input
+                    id="codeInput"
+                    placeholder="e.g. EL-2026-00125"
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+
+                <button id="checkBtn">Check code</button>
+            </div>
+
+            <div class="samples">
+                <span>Try a sample:</span>
+
+                <button data-code="EL-2026-00125">EL</button>
+                <button data-code="CL-2026-00025-XL">CL</button>
+                <button data-code="FD-2026-08-0125">FD</button>
+                <button data-code="BK-2026-0125-HC">BK</button>
+                <button data-code="FU-2026-0125-WD">FU</button>
+            </div>
+
+            <div class="result empty" id="result" aria-live="polite">
+
+                <div class="result-top">
+
+                    <b class="icon" id="icon">?</b>
+
+                    <div class="result-text">
+                        <strong id="status">Waiting for input</strong>
+
+                        <p id="message">
+                            Your validation result will appear here.
+                        </p>
+                    </div>
+
+                    <span class="token" id="token">—</span>
+
+                </div>
+
+                <div class="info" id="info" hidden>
+
+                    <div>
+                        <small>PRODUCT TYPE</small>
+                        <b id="type">—</b>
+                    </div>
+
+                    <div>
+                        <small>FINAL STATE</small>
+                        <b id="final">—</b>
+                    </div>
+
+                    <div>
+                        <small>INPUT LENGTH</small>
+                        <b id="length">—</b>
+                    </div>
+
+                </div>
+
+                <button class="details-toggle" id="toggle" hidden>
+                    View DFA details <span>＋</span>
+                </button>
+
+                <div class="details" id="details" hidden>
+
+                    <small>DFA TRANSITION TRACE</small>
+
+                    <div class="trace" id="trace"></div>
+
+                    <p id="proof"></p>
+
+                    <small>VALIDATION RULES</small>
+
+                    <ul id="rules"></ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="card formats">
+
+            <h2>Accepted code formats</h2>
+
+            <div class="format-grid">
+
+                <div>
+                    <b>EL</b>
+                    <span>Electronics</span>
+                    <code>EL-YYYY-NNNNN</code>
+                </div>
+
+                <div>
+                    <b>CL</b>
+                    <span>Clothing</span>
+                    <code>CL-YYYY-NNNNN-SIZE</code>
+                </div>
+
+                <div>
+                    <b>FD</b>
+                    <span>Food</span>
+                    <code>FD-YYYY-MM-NNNN</code>
+                </div>
+
+                <div>
+                    <b>BK</b>
+                    <span>Books</span>
+                    <code>BK-YYYY-NNNN-ED</code>
+                </div>
+
+                <div>
+                    <b>FU</b>
+                    <span>Furniture</span>
+                    <code>FU-YYYY-NNNN-MAT</code>
+                </div>
+
+            </div>
+
+            <p class="note">
+                Use uppercase letters, digits, and hyphens.
+                Year must contain exactly four digits.
+            </p>
+
+        </section>
+
+        <footer>
+            PRODUCT CODE CLASSIFIER
+            <span>·</span>
+            CS302 AUTOMATA THEORY
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
